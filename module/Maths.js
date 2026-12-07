@@ -1,44 +1,63 @@
 //
-// Maths
+//	Maths.js
 //
 
 /** @type {number} */
-const TAU = 2 * Math.PI;
+export const TAU = 2 * Math.PI;
+
+
+
+/** modulo
+ * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder
+ *	> For the operation n % d, n is called the dividend and d is called the divisor.
+ *	> To obtain a modulo in JavaScript, in place of `n % d`, use `((n % d) + d) % d`.
+ *
+ * @param {number} dividend
+ * @param {number} divisor
+ * @returns {number}
+ */
+export function modulo(dividend, divisor) {
+	return ((dividend % divisor) + divisor) % divisor;
+}/* modulo */
+
 
 
 /** significantFigures
  * Returns a function that will call toPrecision with the supplied number of significant figures
+ *
  * @param {number} integer
- * @return {function}
+ * @returns {function}
  */
 export function significantFigures(integer) {
-	return (number) => { return number.toPrecision(integer) }
-}
+	return (number) => { return number.toPrecision(integer); }
+}/* significantFigures */
 
 
 /** equalToPrecision
  * This won't always do what you want, for example comparing a nearby float to an int `toPrecision` will rarely yield equal.
  * Need better ways of comparing numbers in those circumstances.
+ *
  * @param {number} precision
  * @param {number} n1
  * @param {number} n2
- * @return {boolean}
+ * @returns {boolean}
  */
 export function equalToPrecision(precision, n1, n2) {
-	return (n1.toPrecision(precision) === n2.toPrecision(precision))
-}
+	return (n1.toPrecision(precision) === n2.toPrecision(precision));
+}/* equalToPrecision */
 
 
 /** equalToFixed
+ *
  * @param {number} digits
  * @param {number} n1
  * @param {number} n2
- * @return {boolean}
+ * @returns {boolean}
  */
 export function equalToFixed(digits, n1, n2) {
 	//console.log('equalToFixed:',arguments, n1.toFixed(digits), n2.toFixed(digits));
 	return (n1.toFixed(digits) === n2.toFixed(digits));
-}
+}/* equalToFixed */
 
 
 
@@ -48,40 +67,49 @@ export function equalToFixed(digits, n1, n2) {
 
 
 /** radiansToDegrees
+ *
  * @param {number} radians
- * @return {number}
+ * @returns {number}
  */
 function radiansToDegrees(radians) {
 	return (radians/Math.PI) * 180;
-}
+}/* radiansToDegrees */
+
 
 /** degreesToRadians
+ *
  * @param {number} degrees
- * @return {number}
+ * @returns {number}
  */
 function degreesToRadians(degrees) {
 	return (degrees/180) * Math.PI;
-}
+}/* degreesToRadians */
+
 
 /** degreesToRadiansPi
+ *
  * @param {number} degrees
- * @return {number}
+ * @returns {number}
  */
 function degreesToRadiansPi(degrees) {
 	return (degrees/180);
-}
+}/* degreesToRadiansPi */
+
 
 /** degreesToRadiansTau
+ *
  * @param {number} degrees
- * @return {number}
+ * @returns {number}
  */
 function degreesToRadiansTau(degrees) {
 	return (degrees/360);
-}
+}/* degreesToRadiansTau */
+
 
 /** degrees180
+ *
  * @param {number} degrees
- * @return {number}
+ * @returns {number}
  */
 export function degrees180(degrees) {
 	// https://stackoverflow.com/questions/2320986/easy-way-to-keeping-angles-between-179-and-180-degrees
@@ -103,33 +131,36 @@ export function degrees180(degrees) {
 
 /** getRandomInt
  * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+ *
  * @param {number} min
  * @param {number} max
- * @return {number}
+ * @returns {number}
  */
 export function getRandomInt(min, max) {
 	const minCeiled = Math.ceil(min);
 	const maxFloored = Math.floor(max);
 	return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
-}
+}/* getRandomInt */
+
 
 /** getRandomIntInclusive
  * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+ *
  * @param {number} min
  * @param {number} max
- * @return {number}
+ * @returns {number}
  */
 export function getRandomIntInclusive(min, max) {
 	const minCeiled = Math.ceil(min);
 	const maxFloored = Math.floor(max);
 	return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled); // The maximum is inclusive and the minimum is inclusive
-}
-
+}/* getRandomIntInclusive */
 
 
 /** asRomanNumerals
+ *
  * @param {number} number
- * @return {string}
+ * @returns {string}
  */
 export function asRomanNumerals(number) {
 	let result = '';
@@ -157,5 +188,5 @@ export function asRomanNumerals(number) {
 		//log(rn[j], divisor,result,number);
 	}
 
-	return result
-}
+	return result;
+}/* asRomanNumerals */
